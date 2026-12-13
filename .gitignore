@@ -1,0 +1,13 @@
+node_modules
+dist
+.vercel
+.output
+.nitro
+.env*
+test-results
+playwright-report
+coverage
+.privacy-denylist
+*.log
+.DS_Store
+src/routeTree.gen.ts
