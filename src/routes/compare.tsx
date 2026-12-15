@@ -10,6 +10,9 @@ import { analyzeSample, SAMPLES } from "@/lib/samples";
 import { browserStorage } from "@/lib/storage";
 
 export const Route = createFileRoute("/compare")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://headlatch.zighresume.com/compare" }],
+  }),
   component: ComparePage,
 });
 

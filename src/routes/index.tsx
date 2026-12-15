@@ -17,6 +17,9 @@ import { analyzeSample, getSample, SAMPLES } from "@/lib/samples";
 import { browserStorage } from "@/lib/storage";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://headlatch.zighresume.com/" }],
+  }),
   validateSearch: (search: Record<string, unknown>): { sample?: string; url?: string } => ({
     ...(typeof search.sample === "string" ? { sample: search.sample } : {}),
     ...(typeof search.url === "string" ? { url: search.url } : {}),
