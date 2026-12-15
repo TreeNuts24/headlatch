@@ -4,6 +4,9 @@ import { clearHistory, deleteHistoryItem, readHistory, type HistoryEntry } from 
 import { browserStorage } from "@/lib/storage";
 
 export const Route = createFileRoute("/history")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://headlatch.zighresume.com/history" }],
+  }),
   component: HistoryPage,
 });
 

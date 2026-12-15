@@ -303,44 +303,49 @@ test("vercel Host without a public hostname emits no og:image", () => {
 });
 
 test("emits og:image for a public host and prefers a custom card", () => {
-  const placeholder = injectGrokPwaHead("<html><head></head></html>", {
+  // Stage A ships public/og.jpg, so the share card is the self-hosted file
+  // instead of the platform placeholder.
+  const selfHosted = injectGrokPwaHead("<html><head></head></html>", {
     appName: "Wild Race",
-    host: "wild-race.grok.me",
+    host: "headlatch.zighresume.com",
     site: { title: "Wild Race" },
   });
   assert.match(
-    placeholder,
-    /property="og:image" content="https:\/\/og\.grok\.me\/v1\/card\.png\?host=wild-race\.grok\.me&amp;title=Wild%20Race"/,
+    selfHosted,
+    /property="og:image" content="https:\/\/headlatch\.zighresume\.com\/og\.jpg"/,
   );
-  assert.match(placeholder, /property="og:image:width" content="1200"/);
+  assert.doesNotMatch(selfHosted, /og\.grok\.me/);
+  assert.match(selfHosted, /property="og:image:width" content="1200"/);
 
   const custom = injectGrokPwaHead("<html><head></head></html>", {
     appName: "Wild Race",
-    host: "wild-race.grok.me",
+    host: "headlatch.zighresume.com",
     site: { title: "Wild Race", card: "custom", type: "x:game" },
   });
-  assert.match(custom, /property="og:image" content="https:\/\/wild-race\.grok\.me\/og\.jpg"/);
+  assert.match(custom, /property="og:image" content="https:\/\/headlatch\.zighresume\.com\/og\.jpg"/);
   assert.match(custom, /property="og:type" content="x:game"/);
 });
 
-test("placeholder og:image appends site.color when it is 6-digit hex", () => {
+test("self-hosted og:image ignores site.color", () => {
+  // The placeholder appended site.color; the self-hosted card never does.
   const themed = injectGrokPwaHead("<html><head></head></html>", {
-    host: "wild-race.grok.me",
+    host: "headlatch.zighresume.com",
     site: { title: "Wild Race", color: "#FF4D2E" },
   });
   assert.match(
     themed,
-    /property="og:image" content="https:\/\/og\.grok\.me\/v1\/card\.png\?host=wild-race\.grok\.me&amp;title=Wild%20Race&amp;color=FF4D2E"/,
+    /property="og:image" content="https:\/\/headlatch\.zighresume\.com\/og\.jpg"/,
   );
+  assert.doesNotMatch(themed, /color=/);
 
   const invalid = injectGrokPwaHead("<html><head></head></html>", {
-    host: "wild-race.grok.me",
+    host: "headlatch.zighresume.com",
     site: { title: "Wild Race", color: "red" },
   });
   assert.doesNotMatch(invalid, /color=/);
 
   const custom = injectGrokPwaHead("<html><head></head></html>", {
-    host: "wild-race.grok.me",
+    host: "headlatch.zighresume.com",
     site: { title: "Wild Race", card: "custom", color: "FF4D2E" },
   });
   assert.doesNotMatch(custom, /color=/);

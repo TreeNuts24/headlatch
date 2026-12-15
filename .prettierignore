@@ -21,3 +21,4 @@ src/components/preview-host-bridge.tsx
 server
 scripts
 !scripts/privacy-scan.mjs
+docs/prompts

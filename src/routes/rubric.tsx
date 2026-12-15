@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CHECK_DOCS, GRADE_BANDS } from "@/lib/rubric";
 
 export const Route = createFileRoute("/rubric")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://headlatch.zighresume.com/rubric" }],
+  }),
   component: RubricPage,
 });
 

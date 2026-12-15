@@ -4,6 +4,9 @@ import { cspFindings } from "@/lib/csp";
 import type { Hop } from "@/lib/hl-types";
 
 export const Route = createFileRoute("/builder")({
+  head: () => ({
+    links: [{ rel: "canonical", href: "https://headlatch.zighresume.com/builder" }],
+  }),
   component: BuilderPage,
 });
 
