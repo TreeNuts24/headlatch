@@ -16,6 +16,7 @@ export const Route = createRootRoute({
       },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#0f5f5c" },
+      { name: "color-scheme", content: "light dark" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Headlatch" },
       { property: "og:type", content: "website" },
