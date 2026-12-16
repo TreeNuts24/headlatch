@@ -1,6 +1,4 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
-import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Shell } from "@/components/shell";
 import { THEME_BOOT } from "@/lib/theme-boot";
 import appCss from "../styles.css?url";
@@ -18,12 +16,26 @@ export const Route = createRootRoute({
       },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#0f5f5c" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Headlatch" },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://headlatch.zighresume.com/og.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://headlatch.zighresume.com/og.jpg" },
+      {
+        property: "og:image:alt",
+        content: "Headlatch home screen with the HTTP security header scan form",
+      },
+      { name: "apple-mobile-web-app-title", content: "Headlatch" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black" },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   component: RootComponent,
@@ -43,12 +55,9 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body>
-        <PreviewHostBridge />
-        <AuthProvider>
-          <Shell>
-            <Outlet />
-          </Shell>
-        </AuthProvider>
+        <Shell>
+          <Outlet />
+        </Shell>
         <Scripts />
       </body>
     </html>
