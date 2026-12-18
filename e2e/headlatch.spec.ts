@@ -268,7 +268,7 @@ test("compare, builder, history, theme, and SSRF errors", async ({ page }) => {
   );
   await expect(page.getByRole("link", { name: "Contact" })).toHaveAttribute(
     "href",
-    "mailto:zghaykub@gmail.com",
+    "mailto:zighsecdev@gmail.com",
   );
 });
 
