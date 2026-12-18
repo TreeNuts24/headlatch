@@ -119,7 +119,7 @@ No routes change. The URL structure stays as decided in D2: `https://zighresume.
 
 ## 8. Guardrails (project sites, verbatim from manual 1.8.6)
 - **Author:** "Built by Zigh Ghaykub."
-- **Contact:** only **zghaykub@gmail.com**. The resume link is **https://zighresume.com**.
+- **Contact:** only **zighsecdev@gmail.com**. The resume link is **https://zighresume.com**.
 - **Never on project sites:**
   - A phone number.
   - CompTIA, Security+, Sec+ or SY0-701.

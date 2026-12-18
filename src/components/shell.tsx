@@ -220,7 +220,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </a>
           <a
             className="inline-flex min-h-11 items-center text-link"
-            href="mailto:zghaykub@gmail.com"
+            href="mailto:zighsecdev@gmail.com"
           >
             Contact
           </a>
